@@ -9,6 +9,10 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;bac
 header{padding:8px 20px 0;text-align:center}
 .first{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
 h1{font-size:46px;margin:2px}
+.sticker{display:inline-block;background:#fff;padding:14px 30px 18px;border-radius:22px;transform:rotate(-2.5deg);box-shadow:0 10px 0 rgba(0,0,0,.25),0 22px 38px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.08);border:4px solid #fff;position:relative}
+.sticker:after{content:'';position:absolute;right:-4px;top:-4px;width:34px;height:34px;background:linear-gradient(135deg,transparent 49%,rgba(0,0,0,.18) 50%,#e8e8e8 55%,#fff);border-radius:0 18px 0 14px}
+.sticker h1{margin:0;font-size:52px;letter-spacing:1px}
+.elevator{max-width:920px;margin:14px auto 4px;font-size:22px;line-height:1.45;font-weight:600;background:rgba(0,0,0,.35);padding:12px 18px;border-radius:14px}
 h1 span{background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#aa00ff,#ff004c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rainbow 3s linear infinite}
 @keyframes rainbow{to{background-position:300% 0}}
 main{max-width:96vw;margin:0 auto;padding:16px}
@@ -30,8 +34,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 .particle{position:absolute;width:12px;height:12px;border-radius:50%}
 #newhigh{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%);font-size:64px;font-weight:900;opacity:0;z-index:100;pointer-events:none;text-shadow:0 4px 24px #000;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#aa00ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
 </style></head><body>
-<section class="first"><header><h1><span>CHEER</span><span>METER</span></h1>
-<div style="max-width:900px;margin:6px auto;font-size:21px;line-height:1.4;font-weight:600">Every hackathon says &ldquo;cheers pick the winner&rdquo; &mdash; then the loudest table, closest to the judges, wins. CheerMeter makes it fair, visible and fun: a live decibel meter, a 60-second countdown, and a leaderboard anyone can audit. Built tonight, for tonight, in 60 minutes.</div></header>
+<section class="first"><header><div class="sticker"><h1><span>CHEER</span><span>METER</span></h1></div>
+<div class="elevator">Every hackathon says &ldquo;cheers pick the winner&rdquo; &mdash; then the loudest table, closest to the judges, wins. CheerMeter makes it fair, visible and fun: a live decibel meter, a 60-second countdown, and a leaderboard anyone can audit. Built tonight, for tonight, in 60 minutes.</div></header>
 <main>
 <div class="card"><div id="timer">60.0s</div><div id="db">50 dB</div>
 <div id="levels"></div>
