@@ -2,19 +2,21 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CheerMeter — Let the crowd decide, fairly</title>
 <style>
+html{scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#1a0533,#0f0f1a 30%,#001a33 55%,#0f1a05 80%,#1a0533);background-size:400% 400%;animation:bgmove 14s ease infinite;color:#fff}
 @keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-header{padding:20px;text-align:center}
-h1{font-size:60px;margin:4px}
+header{padding:8px 20px 0;text-align:center}
+.first{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+h1{font-size:46px;margin:2px}
 h1 span{background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#aa00ff,#ff004c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rainbow 3s linear infinite}
 @keyframes rainbow{to{background-position:300% 0}}
 main{max-width:96vw;margin:0 auto;padding:16px}
-.card{background:rgba(20,20,38,.92);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 0 0 2px #ff004c,0 0 0 4px #ff8a00,0 0 0 6px #ffee00,0 0 0 8px #00e676,0 0 0 10px #00b0ff,0 0 24px rgba(170,0,255,.45)}
-#timer{font-size:44px;text-align:center;font-weight:800}
-#db{font-size:150px;font-weight:800;text-align:center;line-height:1}
+.card{background:rgba(20,20,38,.92);border-radius:16px;padding:16px 20px;margin:10px 0;box-shadow:0 0 0 2px #ff004c,0 0 0 4px #ff8a00,0 0 0 6px #ffee00,0 0 0 8px #00e676,0 0 0 10px #00b0ff,0 0 24px rgba(170,0,255,.45)}
+#timer{font-size:36px;text-align:center;font-weight:800}
+#db{font-size:112px;font-weight:800;text-align:center;line-height:1}
 #levels{display:flex;gap:6px;width:100%;margin:18px 0 8px}
-.seg{flex:1;height:84px;border-radius:12px;background:#26263c;border:2px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .12s,transform .12s}
+.seg{flex:1;height:64px;border-radius:12px;background:#26263c;border:2px solid rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .12s,transform .12s}
 .seg .num{font-size:26px;font-weight:900;line-height:1}
 .seg .lab{font-size:12px;font-weight:700;opacity:.85;margin-top:4px;text-align:center}
 .seg.lit{color:#111;transform:translateY(-4px);box-shadow:0 6px 18px rgba(0,0,0,.45)}
@@ -28,16 +30,16 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 .particle{position:absolute;width:12px;height:12px;border-radius:50%}
 #newhigh{position:fixed;top:38%;left:50%;transform:translate(-50%,-50%);font-size:64px;font-weight:900;opacity:0;z-index:100;pointer-events:none;text-shadow:0 4px 24px #000;background:linear-gradient(90deg,#ff004c,#ff8a00,#ffee00,#00e676,#00b0ff,#aa00ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
 </style></head><body>
-<header><h1><span>CHEER</span><span>METER</span></h1>
-<div style="max-width:900px;margin:10px auto;font-size:28px;line-height:1.5;font-weight:600">Every hackathon says &ldquo;cheers pick the winner&rdquo; &mdash; then the loudest table, closest to the judges, wins. CheerMeter makes it fair, visible and fun: a live decibel meter, a 60-second countdown, and a leaderboard anyone can audit. Built tonight, for tonight, in 60 minutes.</div></header>
+<section class="first"><header><h1><span>CHEER</span><span>METER</span></h1>
+<div style="max-width:900px;margin:6px auto;font-size:21px;line-height:1.4;font-weight:600">Every hackathon says &ldquo;cheers pick the winner&rdquo; &mdash; then the loudest table, closest to the judges, wins. CheerMeter makes it fair, visible and fun: a live decibel meter, a 60-second countdown, and a leaderboard anyone can audit. Built tonight, for tonight, in 60 minutes.</div></header>
 <main>
 <div class="card"><div id="timer">60.0s</div><div id="db">50 dB</div>
 <div id="levels"></div>
 <p class="hint">Ten big levels, 50 to 150. Fill a level, it lights up and explodes. Specials: 100 &#127866; beer &middot; 120 &#127819; limes &middot; 140 &#128293;&#129347; flaming shots &middot; 150 &#11088; confetti + stars non-stop.</p>
 <div style="text-align:center"><input id="team" placeholder="Team / pitch name e.g. CheerMeter"><br>
 <button id="start">&#9654; Start 60-sec cheer</button><button id="mic" class="secondary">Enable mic first</button></div>
-<p id="status" class="hint">Tap Enable mic, enter a team, then Start. The crowd does the rest.</p></div>
-<div class="card"><h2>&#127942; Leaderboard &mdash; Top 7 go through</h2><table><thead><tr><th>#</th><th>Team</th><th>Peak</th><th>Score</th></tr></thead><tbody id="board"></tbody></table>
+<p id="status" class="hint">Tap Enable mic, enter a team, then Start. The crowd does the rest.</p><div style="text-align:center"><button class="secondary" onclick="document.getElementById('leaderboard').scrollIntoView({behavior:'smooth'})">Leaderboard &#8595;</button></div></div></section>
+<div class="card" id="leaderboard"><h2>&#127942; Leaderboard &mdash; Top 7 go through</h2><table><thead><tr><th>#</th><th>Team</th><th>Peak</th><th>Score</th></tr></thead><tbody id="board"></tbody></table>
 <div style="text-align:center"><button id="clear" class="secondary">Clear leaderboard</button></div></div>
 <div class="card"><h3>Our 60-second pitch</h3><p>Every hackathon says &ldquo;cheers pick the winner&rdquo; &mdash; then the loudest table, closest to the judges, wins. CheerMeter makes it fair, visible and fun: a live decibel meter, a 60-second countdown, and a leaderboard anyone can audit. Built tonight, for tonight, in 60 minutes.</p></div>
 </main><div id="boom"></div><div id="newhigh"></div>
