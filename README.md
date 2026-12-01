@@ -24,4 +24,10 @@ The mic measures the cheer live. The loudest moment is the score. The leaderboar
 
 100 👍 · 140 😎 · 180 🍺 · 200 🚀 · 220 🍋 · 240 🏆 · 260 🔥🥃 · 280 👑 · 300 🌈🪙
 
+## Credits
+
+Built live at the **AI Power Users Year-End Party: Mingle and/or Code**, Black Sheep & Co, Singapore, 1 December 2026.
+
+With thanks to **Darren Lai**, **Gek Eng Lek** and **Megan Alliston**.
+
 By Gwen Lim / Eve Count. One HTML file, no dependencies, no build step. Open it and it runs.
