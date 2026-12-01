@@ -3,13 +3,13 @@
 <title>CheerMeter — Let the crowd decide, fairly</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f0f1a;color:#fff}
-header{padding:20px;text-align:center}h1{font-size:44px;margin:4px}h1 span{color:#ffcc33}.sub{opacity:.85}
-main{max-width:820px;margin:0 auto;padding:16px}.card{background:#1b1b2e;border:1px solid #333;border-radius:16px;padding:20px;margin:14px 0}
-#db{font-size:96px;font-weight:800;text-align:center;line-height:1}#bar{height:28px;background:#333;border-radius:99px;overflow:hidden;margin:14px 0}#fill{height:100%;width:0%;background:linear-gradient(90deg,#33dd88,#ffcc33,#ff4455);transition:width .08s}
+header{padding:20px;text-align:center}h1{font-size:60px;margin:4px}h1 span{color:#ffcc33}.sub{opacity:.85}
+main{max-width:1080px;margin:0 auto;padding:16px}.card{background:#1b1b2e;border:1px solid #333;border-radius:16px;padding:20px;margin:14px 0}
+#db{font-size:150px;font-weight:800;text-align:center;line-height:1}#bar{height:44px;background:#333;border-radius:99px;overflow:hidden;margin:14px 0}#fill{height:100%;width:0%;background:linear-gradient(90deg,#33dd88,#ffcc33,#ff4455);transition:width .08s}
 button{background:#ffcc33;color:#111;border:0;padding:14px 20px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer;margin:4px}button.secondary{background:#2a2a44;color:#fff}
 input{padding:13px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;font-size:16px;width:65%}
 table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #333;text-align:left}.gold{color:#ffcc33;font-weight:800}
-#timer{font-size:34px;text-align:center;font-weight:800}.hint{opacity:.7;font-size:14px;text-align:center}
+#timer{font-size:44px;text-align:center;font-weight:800}.hint{opacity:.7;font-size:14px;text-align:center}
 </style></head><body>
 <header><h1>CHEER<span>METER</span></h1><div class="sub">The 60-second pitch decider. Cheer loud. We measure it. No favouritism, just decibels.</div></header>
 <main>
@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 <div style="text-align:center"><input id="team" placeholder="Team / pitch name e.g. CheerMeter"><br>
 <button id="start">▶ Start 60-sec cheer</button><button id="mic" class="secondary">Enable mic first</button></div>
 <p id="status" class="hint">Tap Enable mic, enter a team, then Start. The crowd does the rest.</p></div>
-<div class="card"><h2>🏆 Leaderboard — Top 5 go through</h2><table><thead><tr><th>#</th><th>Team</th><th>Peak</th><th>Score</th></tr></thead><tbody id="board"></tbody></table>
+<div class="card"><h2>🏆 Leaderboard — Top 7 go through</h2><table><thead><tr><th>#</th><th>Team</th><th>Peak</th><th>Score</th></tr></thead><tbody id="board"></tbody></table>
 <div style="text-align:center"><button id="clear" class="secondary">Clear leaderboard</button></div></div>
 <div class="card"><h3>Our 60-second pitch</h3><p>Every hackathon says “cheers pick the winner” — then the loudest table, closest to the judges, wins. CheerMeter makes it fair, visible and fun: a live decibel meter, a 60-second countdown, and a leaderboard anyone can audit. Built tonight, for tonight, in 60 minutes.</p></div>
 </main>
@@ -26,11 +26,11 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 let ctx,analyser,data,stream,running=false,endAt=0,peak=0,sum=0,n=0,raf;
 let board=JSON.parse(localStorage.getItem('cheermeter')||'[]');render();
 async function enableMic(){try{stream=await navigator.mediaDevices.getUserMedia({audio:true});ctx=new (window.AudioContext||window.webkitAudioContext)();analyser=ctx.createAnalyser();analyser.fftSize=2048;ctx.createMediaStreamSource(stream).connect(analyser);data=new Uint8Array(analyser.frequencyBinCount);status('Mic live. Ready.');loop();}catch(e){status('Mic blocked: '+e.message+' — allow microphone in the browser and try again.');}}
-function loop(){requestAnimationFrame(loop);if(!analyser)return;analyser.getByteTimeDomainData(data);let s=0;for(let v of data){let x=(v-128)/128;s+=x*x}let rms=Math.sqrt(s/data.length);let db=Math.round(Math.max(0,20*Math.log10(rms)+90));document.getElementById('db').textContent=db+' dB';document.getElementById('fill').style.width=Math.min(100,db)+'%';if(running){peak=Math.max(peak,db);sum+=db;n++;let left=Math.max(0,endAt-Date.now());document.getElementById('timer').textContent=(left/1000).toFixed(1)+'s';if(left<=0)finish();}}
-function finish(){running=false;let avg=n?sum/n:0;let score=Math.round(avg*10+peak*2);let name=document.getElementById('team').value.trim()||'Unnamed team';board.push({name,peak,score});board.sort((a,b)=>b.score-a.score);board=board.slice(0,10);localStorage.setItem('cheermeter',JSON.stringify(board));render();status('Done! '+name+' — peak '+peak+' dB, score '+score+'. Top 5 are highlighted.');document.getElementById('timer').textContent='60.0s';}
+function loop(){requestAnimationFrame(loop);if(!analyser)return;analyser.getByteTimeDomainData(data);let s=0;for(let v of data){let x=(v-128)/128;s+=x*x}let rms=Math.sqrt(s/data.length);let db=Math.round(Math.max(0,20*Math.log10(rms)+102));document.getElementById('db').textContent=db+' dB';document.getElementById('fill').style.width=Math.min(100,db/110*100)+'%';if(running){peak=Math.max(peak,db);sum+=db;n++;let left=Math.max(0,endAt-Date.now());document.getElementById('timer').textContent=(left/1000).toFixed(1)+'s';if(left<=0)finish();}}
+function finish(){running=false;let avg=n?sum/n:0;let score=Math.round(avg*10+peak*2);let name=document.getElementById('team').value.trim()||'Unnamed team';board.push({name,peak,score});board.sort((a,b)=>b.score-a.score);board=board.slice(0,10);localStorage.setItem('cheermeter',JSON.stringify(board));render();status('Done! '+name+' — peak '+peak+' dB, score '+score+'. Top 7 are highlighted.');document.getElementById('timer').textContent='60.0s';}
 document.getElementById('mic').onclick=enableMic;
 document.getElementById('start').onclick=()=>{if(!analyser){status('Enable mic first!');return}peak=0;sum=0;n=0;running=true;endAt=Date.now()+60000;status('CHEER NOW! 60 seconds…');};
 document.getElementById('clear').onclick=()=>{board=[];localStorage.removeItem('cheermeter');render()};
-function render(){document.getElementById('board').innerHTML=board.map((r,i)=>`<tr class="${i<5?'gold':''}"><td>${i+1}</td><td>${r.name.replace(/</g,'&lt;')}</td><td>${r.peak} dB</td><td>${r.score}</td></tr>`).join('')||'<tr><td colspan="4">No cheers measured yet — be the first.</td></tr>'}
+function render(){document.getElementById('board').innerHTML=board.map((r,i)=>`<tr class="${i<7?'gold':''}"><td>${i+1}</td><td>${r.name.replace(/</g,'&lt;')}</td><td>${r.peak} dB</td><td>${r.score}</td></tr>`).join('')||'<tr><td colspan="4">No cheers measured yet — be the first.</td></tr>'}
 function status(t){document.getElementById('status').textContent=t}
 </script></body></html>

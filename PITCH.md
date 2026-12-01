@@ -20,3 +20,5 @@ Built tonight, in the 60-minute build window, for tonight's 9pm vote. Don't take
 - Enter team name "CheerMeter" in the box.
 - Have the meter visible when you call for the cheer.
 - Backup: if venue mic permission fails, clap-test screenshot in README/repo.
+
+**Pitch order: CheerMeter goes LAST.** Use it: measure every other team on our own leaderboard as they pitch, then close the night with our cheer on a board the room has watched fill up.
