@@ -22,3 +22,8 @@ Built tonight, in the 60-minute build window, for tonight's 9pm vote. Don't take
 - Backup: if venue mic permission fails, clap-test screenshot in README/repo.
 
 **Pitch order: CheerMeter goes LAST.** Use it: measure every other team on our own leaderboard as they pitch, then close the night with our cheer on a board the room has watched fill up.
+
+## Update, later that night (team decisions, live)
+- Cheer runs are now **10 seconds**, and the leaderboard ranks by **highest reading only** — one massive peak beats a long average.
+- Scale is 50–300 with a prize ladder: 100 👍, 140 😎, 180 🍺, 200 🚀, 220 🍋, 240 🏆, 260 🔥🥃, 280 👑, 300 🌈🪙 — every prize accumulates and keeps raining until the next team starts.
+- The app's first screen is the whole experience; leaderboard, this deck and the pitch sit in compact columns below it.
